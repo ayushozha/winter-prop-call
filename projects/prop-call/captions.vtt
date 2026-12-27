@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:05.200
+Tonight's rehearsal needs two green umbrellas. Which ones can the crew actually take?
+
+00:00:05.700 --> 00:00:10.900
+Prop Call is a local theatre agent. It can search the stockroom, but it can't reserve anything.
+
+00:00:11.500 --> 00:00:16.400
+On the first run, it recommends umbrella one and umbrella five.
+
+00:00:17.000 --> 00:00:21.900
+Open the ledger. Number one is already booked, starting today.
+
+00:00:22.450 --> 00:00:28.600
+In Sentry, each trace shows two model calls, with one inventory lookup between them.
+
+00:00:29.000 --> 00:00:34.900
+The lookup itself took less than a millisecond. The problem was what it sent back.
+
+00:00:35.450 --> 00:00:41.400
+Twenty four rows. The model had to check every repair and booking, and it missed one.
+
+00:00:42.000 --> 00:00:48.000
+So the lookup now checks each reservation, including the first and last day, before it returns.
+
+00:00:48.600 --> 00:00:54.100
+Two rows survive. Five and seventeen. Both are available.
+
+00:00:54.750 --> 00:01:00.950
+The second call drops from nineteen hundred and one input tokens to four hundred and forty eight.
+
+00:01:01.500 --> 00:01:07.300
+Across four paired trials, only the filtered version got both tags right every time.
+
+00:01:08.000 --> 00:01:14.650
+That's one request on fictional stock. Open the trace, inspect the ledger, and check the answer yourself.

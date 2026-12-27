@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prop Call · Theatre inventory trace replay</title>
+<meta name="description" content="Follow a local theatre agent as it makes, then fixes, a double booking. Compare model calls with real Sentry traces and a fictional stock ledger.">
+<link rel="stylesheet" href="style.css">
+<body>
+<header><a id="brand" href="#replay"><svg viewBox="0 0 64 36" aria-hidden="true"><path fill="currentColor" d="M0 3L3 0H61L64 3V10C54 10 54 26 64 26V33L61 36H3L0 33V26C10 26 10 10 0 10Z"/><path d="M14 4H50V32H14Z M23 4V32M32 4V32M41 4V32" fill="none" stroke="#fff6e6" stroke-width="3"/></svg>Prop Call</a>
+<nav><a href="#replay" id="trace-link">Trace replay</a><a href="#inventory">Inventory</a><a href="#evidence">Evidence</a></nav>
+<a id="source" href="https://github.com/ayushozha/winter-labs-2026/tree/main/projects/prop-call">Source ↗</a></header>
+<main>
+<section id="replay">
+<div class="hero">
+<div><p class="mono">Rehearsal &nbsp; / &nbsp; 29 Dec 2026</p><h1>Find two green<br>umbrellas.</h1>
+<p>Ready for tonight, with no active holds.</p>
+<div class="actions"><button class="primary" id="play">▶ &nbsp;Replay both runs</button><a href="watch.html">Watch film ↗</a></div>
+</div><img id="art" src="assets/umbrellas.png" alt="Engraving of two green stage umbrellas with the correct stock tags U-05 and U-17."></div>
+<div class="title"><h2>Trace comparison</h2><select id="trial" aria-label="Trial"></select></div>
+<div id="graph"></div>
+<div class="caption"><p id="read" role="status"></p><button class="tertiary" id="details">Inspect model calls ↓</button></div>
+<div id="split" hidden></div>
+<section id="compare"><h2>One tool, two answers</h2><p>The model asks for green umbrellas. In the first run, all 24 matching props go back to the model. In the second, the lookup checks the condition and every reservation before returning rows.</p>
+<div id="returns"></div></section>
+<hr><p class="note">This is a replay of recorded local calls, accelerated to eight seconds per comparison. The inventory and reservations are fictional. The timing bars use wall time. Tool markers show where the lookup occurred.</p>
+</section>
+<section id="inventory" hidden>
+<p class="mono">Property department &nbsp;/&nbsp; stock book</p><h1>On the shelf</h1>
+<p>Check the same ledger the agent used. Both dates of a hold count. Change the date to test a different rehearsal.</p>
+<div class="filters">
+<label>Rehearsal date<input id="date" type="date" required min="2026-12-24" max="2027-01-02" value="2026-12-29"></label>
+<label>Prop or ID<input id="find" type="search" placeholder="Find U-01, red, parasol…" maxlength="80"></label>
+<label>Status<select id="condition"><option value="">All props</option><option>Available</option><option>Held</option><option>Repair</option></select></label>
+<button id="only">Show agent matches</button><button id="reset">Reset</button>
+</div>
+<p id="inventory-count" role="status"></p>
+<div class="sheet"><table><thead><tr><th>Tag</th><th>Prop</th><th>Status</th><th>Location</th><th>Bookings</th></tr></thead><tbody id="stock"></tbody></table></div>
+</section>
+<section id="evidence" hidden>
+<p class="mono">Test log &nbsp;/&nbsp; recorded locally</p><h1>Inside the traces</h1>
+<p id="digest"></p>
+<div class="links"><a href="data/runs.json" download>Trial data ↓</a><a href="data/spans.json" download>Sentry spans ↓</a><a href="data/inventory.json" download>Prop ledger ↓</a><a href="watch.html">Watch the film ↗</a></div>
+<div class="sheet"><table><thead><tr><th>Trial</th><th>Variant</th><th>Input</th><th>Output</th><th>Time</th><th>IDs</th><th>Trace</th></tr></thead><tbody id="trials"></tbody></table></div>
+<div id="panels"></div>
+<h2>What the experiment can tell us</h2>
+<p>Four paired trials replay one request on one synthetic inventory. The order alternates. Both variants use the same CPU-only local model, tool schema, prompt, seed and greedy decoding. Only the tool response changes. Repetition measures stability here, without testing generalization to other tasks.</p>
+<p>Times include the client and local inference. Prompt caching and other work on this machine can affect latency. Token counts come from the model runtime. No per-token provider fee was charged. Compute and electricity were not priced. The raw recording and selected Sentry attributes are available above.</p>
+</section>
+</main>
+<footer><span>Prop Call &nbsp; / &nbsp; Sentry Agent Tracing Challenge</span><a href="#evidence">See the data ↗</a></footer>
+<script type="module" src="app.mjs"></script></body></html>
