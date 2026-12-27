@@ -1,0 +1,8 @@
+{
+  "name": "Prop Call",
+  "pitch": "A traced theatre agent checks reservations before it recommends two green umbrellas.",
+  "event": "Sentry Agent Tracing Challenge",
+  "eventUrl": "https://dev.to/challenges/sentry-2026-12-02",
+  "film": true,
+  "captions": true
+}

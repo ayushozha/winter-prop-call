@@ -1,0 +1,17 @@
+{
+  "name": "winter-prop-call",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A traced theatre agent checks reservations before it recommends two green umbrellas.",
+  "homepage": "https://winterlabs.srv1165436.hstgr.cloud/prop-call/",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test projects/prop-call/trace.test.mjs",
+    "start": "python -m http.server 8090 --bind 127.0.0.1 --directory dist",
+    "e2e": "python test/flows.py prop-call"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
